@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkmate Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="setup" class="setup">
+      <div class="brand">
+        <span class="mark">♞</span>
+        <div>
+          <h1>Checkmate Lab</h1>
+          <p>Custom engine, clean board, your clock.</p>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="field">
+          <label>Play as</label>
+          <div class="segmented" id="sidePicker">
+            <button class="active" data-side="w">White</button>
+            <button data-side="b">Black</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Duration</label>
+          <div class="time-grid" id="timePicker">
+            <button data-minutes="10">10 min</button>
+            <button data-minutes="15" class="active">15 min</button>
+            <button data-minutes="30">30 min</button>
+            <button data-minutes="0">∞</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="strength">Engine strength</label>
+          <input id="strength" type="range" min="1" max="4" value="3">
+          <div class="range-row">
+            <span>Fast</span>
+            <span>Deep</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="startBtn" class="primary">Start game</button>
+    </section>
+
+    <section id="game" class="game hidden">
+      <aside class="panel left-panel">
+        <div class="player-card">
+          <span id="blackName">Engine</span>
+          <strong id="blackClock">15:00</strong>
+        </div>
+        <div class="status-card">
+          <span id="status">Ready</span>
+          <strong id="evalText">0.00</strong>
+        </div>
+        <div class="engine-card">
+          <span>Engine</span>
+          <strong id="engineText">Book ready</strong>
+        </div>
+        <div class="controls">
+          <button id="hintBtn" title="Show hint">Hint</button>
+          <button id="flipBtn" title="Flip board">Flip</button>
+          <button id="resignBtn" title="Resign">Resign</button>
+          <button id="newBtn" title="New game">New</button>
+        </div>
+      </aside>
+
+      <section class="board-zone">
+        <div id="board" class="board" aria-label="Chess board"></div>
+      </section>
+
+      <aside class="panel right-panel">
+        <div class="player-card">
+          <span id="whiteName">You</span>
+          <strong id="whiteClock">15:00</strong>
+        </div>
+        <div class="insight">
+          <h2>Coach</h2>
+          <p id="coachText">Play a move to get feedback.</p>
+        </div>
+        <div class="analysis-wrap">
+          <h2>Analysis</h2>
+          <strong id="accuracyText">Accuracy --</strong>
+          <div id="accuracyGraph" class="accuracy-graph" aria-label="Move accuracy graph"></div>
+        </div>
+        <div class="history-wrap">
+          <h2>Moves</h2>
+          <ol id="moves" class="moves"></ol>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="dialog">
+      <h2 id="resultTitle">Game over</h2>
+      <p id="resultBody"></p>
+      <button id="modalNew" class="primary">Play again</button>
+    </div>
+  </div>
+
+  <audio id="moveSound" src="move-self.mp3" preload="auto"></audio>
+  <audio id="captureSound" src="capture.mp3" preload="auto"></audio>
+  <audio id="mateSound" src="checkmate_sound_effect.mp3" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
